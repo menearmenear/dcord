@@ -1,10 +1,10 @@
-# Maintainer: menear <menear@users.noreply.github.com>
+# Maintainer: menear <menearmenear@users.noreply.github.com>
 pkgname=dcord
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Terminal Discord client for channels, mentions, and messages"
 arch=('x86_64' 'aarch64')
-url="https://github.com/menear/dcord"
+url="https://github.com/menearmenear/dcord"
 license=('MIT')
 depends=()
 makedepends=('go' 'git')

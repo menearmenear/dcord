@@ -40,7 +40,7 @@ sudo pacman -Rns dcord
 `dcord-x86_64.pkg.tar.zst` to a GitHub release. Anyone can then install with:
 
 ```bash
-sudo pacman -U https://github.com/menear/dcord/releases/latest/download/dcord-x86_64.pkg.tar.zst
+sudo pacman -U https://github.com/menearmenear/dcord/releases/latest/download/dcord-x86_64.pkg.tar.zst
 ```
 
 **AUR.** Publish this package to the AUR, then Arch users install it with one
