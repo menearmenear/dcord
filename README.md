@@ -36,12 +36,25 @@ sudo pacman -Rns dcord
 
 ## One-command install for other people
 
-**GitHub Releases (no repository setup).** Upload the fixed-name asset
-`dcord-x86_64.pkg.tar.zst` to a GitHub release. Anyone can then install with:
+**GitHub Releases (no repository setup).** Pacman requires a detached `.sig`
+when installing from a remote URL, and refuses an unsigned remote package. The
+installer script downloads the package first and installs it from the local
+filesystem, which avoids that restriction:
 
 ```bash
-sudo pacman -U https://github.com/menearmenear/dcord/releases/latest/download/dcord-x86_64.pkg.tar.zst
+curl -fsSL https://github.com/menearmenear/dcord/releases/latest/download/install.sh | sudo bash
 ```
+
+The script is short and only downloads the latest release asset, then runs
+`pacman -U`. Prefer to do it yourself? Two commands:
+
+```bash
+curl -fLO https://github.com/menearmenear/dcord/releases/latest/download/dcord-x86_64.pkg.tar.zst
+sudo pacman -U ./dcord-x86_64.pkg.tar.zst
+```
+
+A direct `sudo pacman -U https://...` only works if the package is signed and
+the signing key is already trusted on that machine.
 
 **AUR.** Publish this package to the AUR, then Arch users install it with one
 command through an AUR helper:
