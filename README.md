@@ -34,16 +34,49 @@ with:
 sudo pacman -Rns dcord
 ```
 
-For updates without downloading the file manually, publish the package in a
-pacman repository (see `repo/`) or submit the `PKGBUILD` to the AUR. Once the
-repository is configured:
+## One-command install for other people
+
+**GitHub Releases (no repository setup).** Upload the fixed-name asset
+`dcord-x86_64.pkg.tar.zst` to a GitHub release. Anyone can then install with:
+
+```bash
+sudo pacman -U https://github.com/menear/dcord/releases/latest/download/dcord-x86_64.pkg.tar.zst
+```
+
+**AUR.** Publish this package to the AUR, then Arch users install it with one
+command through an AUR helper:
+
+```bash
+paru -S dcord
+# or
+yay -S dcord
+```
+
+`sudo pacman -S dcord` only works if a repository containing dcord is already
+configured — pacman cannot install AUR packages directly by name.
+
+**Custom binary repository.** `make repo` builds a pacman repository under
+`repo/`. Host that directory over HTTPS, then add this to `/etc/pacman.conf`
+on each machine:
+
+```ini
+[dcord]
+SigLevel = Optional TrustAll
+Server = https://your-domain.example/dcord
+```
+
+After that:
 
 ```bash
 sudo pacman -S dcord
 ```
 
-Users upgrading from the old `menear.dcord` package are migrated automatically
-through `replaces=('menear.dcord')`.
+The package is named `dcord`, so removal is simply:
+
+```bash
+sudo pacman -Rns dcord
+```
+
 
 ## First run
 

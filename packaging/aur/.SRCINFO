@@ -1,0 +1,17 @@
+pkgbase = dcord
+	pkgdesc = Terminal Discord client for channels, mentions, and messages
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/menear/dcord
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	makedepends = git
+	provides = menear.dcord
+	conflicts = menear.dcord
+	replaces = menear.dcord
+	source = git+https://github.com/menear/dcord.git#tag=v0.1.0
+	sha256sums = SKIP
+
+pkgname = dcord

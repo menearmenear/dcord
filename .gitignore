@@ -1,6 +1,7 @@
 /dcord
 /pkg/
 /src/
+/repo/
 /*.pkg.tar.*
 /*.tar.gz
 /*.tar.xz
