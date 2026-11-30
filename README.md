@@ -24,14 +24,26 @@ mention inbox, and sends messages — all from the terminal.
 ```bash
 cd ~/Projects/dcord
 makepkg -f
-sudo pacman -U menear.dcord-0.1.0-1-x86_64.pkg.tar.zst
+sudo pacman -U dcord-0.1.0-1-x86_64.pkg.tar.zst
 ```
 
-The package installs `/usr/bin/dcord` and an MIT license file. To remove it:
+The package is named `dcord`, installs `/usr/bin/dcord`, and can be removed
+with:
 
 ```bash
-sudo pacman -R menear.dcord
+sudo pacman -Rns dcord
 ```
+
+For updates without downloading the file manually, publish the package in a
+pacman repository (see `repo/`) or submit the `PKGBUILD` to the AUR. Once the
+repository is configured:
+
+```bash
+sudo pacman -S dcord
+```
+
+Users upgrading from the old `menear.dcord` package are migrated automatically
+through `replaces=('menear.dcord')`.
 
 ## First run
 

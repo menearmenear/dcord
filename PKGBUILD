@@ -1,5 +1,5 @@
 # Maintainer: menear <menear@users.noreply.github.com>
-pkgname=menear.dcord
+pkgname=dcord
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Terminal Discord client for channels, mentions, and messages"
@@ -8,13 +8,14 @@ url="https://github.com/menear/dcord"
 license=('MIT')
 depends=()
 makedepends=('go' 'git')
-provides=('dcord')
-conflicts=('dcord')
-source=("dcord::git+file://${startdir}")
+provides=('menear.dcord')
+conflicts=('menear.dcord')
+replaces=('menear.dcord')
+source=("$pkgname::git+file://${startdir}")
 sha256sums=('SKIP')
 
 build() {
-  cd "$srcdir/dcord"
+  cd "$srcdir/$pkgname"
   export CGO_ENABLED=0
   export GOFLAGS="-mod=vendor -trimpath"
   go build -buildvcs=false \
@@ -23,6 +24,6 @@ build() {
 }
 
 package() {
-  install -Dm755 "$srcdir/dcord/dcord" "$pkgdir/usr/bin/dcord"
-  install -Dm644 "$srcdir/dcord/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm755 "$srcdir/$pkgname/dcord" "$pkgdir/usr/bin/dcord"
+  install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
